@@ -1,5 +1,5 @@
 /* Science Quest offline helper: keeps the whole site and all recorded voices on the laptop. */
-const VER='66aa3d900b';
+const VER='16ad6650c5';
 const APP='sq-app-'+VER;
 const SHELL=["index.html", "./", "hub.js", "icon-192.png", "icon-512.png", "insects/art.js", "insects/data.js", "insects/gfx.js", "insects/ilib.js", "insects/index.html", "insects/labs.js", "light/acts.js", "light/art.js", "light/data.js", "light/index.html", "light/labs2.js", "manifest.webmanifest", "plants/art.js", "plants/data.js", "plants/gfx.js", "plants/index.html", "plants/labs.js", "rubber/art.js", "rubber/data.js", "rubber/gfx.js", "rubber/index.html", "rubber/labs.js", "shared/core.css", "shared/core.js", "shared/time.js", "soil/art.js", "soil/data.js", "soil/gfx.js", "soil/index.html", "soil/labs.js", "sound/index.html", "sound/world.js", "wind/art.js", "wind/data.js", "wind/gfx.js", "wind/index.html", "wind/labs.js", "insects/", "light/", "plants/", "rubber/", "soil/", "sound/", "wind/"];
 const WORLDS=['hub','sound','light','plants','insects','wind','rubber','soil'];
