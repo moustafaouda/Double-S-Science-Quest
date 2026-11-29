@@ -124,7 +124,7 @@ const sayAr=t=>speak(t,{lang:'ar'});const sayArP=t=>speakP(t,{lang:'ar'});
 function confetti(n=140){const cv=$('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const cols=['#ff7a45','#ffc531','#22b46e','#4a8cff','#8c5cff','#ff63ad'];const ps=Array.from({length:n},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*16-6,r:Math.random()*7+4,c:cols[Math.random()*6|0],a:Math.random()*6}));let f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<150)requestAnimationFrame(loop);else x.clearRect(0,0,cv.width,cv.height)})()}
 
 /* ---------- backgrounds ---------- */
-const BGS={sky:['☁️','⭐','🔬','🚀','☁️'],map:['☁️','⭐','🦋','☀️','☁️'],music:['🎵','🎶','🥁','🎸','🔔','🎺','🎵','🎶'],light:['☀️','🔦','🪞','🌤️','💡','🔍','☀️','🕯️'],plants:['🌱','🌻','🍃','🌷','🌼','🌿','🌱','🌸'],insects:['🦋','🐞','🐝','🌼','🐛','🦗','🦋','🍃']};
+const BGS={sky:['☁️','⭐','🔬','🚀','☁️'],map:['☁️','⭐','🦋','☀️','☁️'],music:['🎵','🎶','🥁','🎸','🔔','🎺','🎵','🎶'],light:['☀️','🔦','🪞','🌤️','💡','🔍','☀️','🕯️'],plants:['🌱','🌻','🍃','🌷','🌼','🌿','🌱','🌸'],insects:['🦋','🐞','🐝','🌼','🐛','🦗','🦋','🍃'],wind:['🌬️','⛵','🍃','☁️','🪁','🌀','⛵','🍃'],rubber:['🪢','🚗','🏹','🎯','🪀','📏','🚗','🪢'],soil:['🌾','💧','🏜️','🗿','🌧️','🟤','🌾','💧']};
 let curBg='';
 function setBg(k){if(k===curBg)return;curBg=k;const b=$('bg');b.className='bg-'+k;b.innerHTML=BGS[k].map((e,i)=>`<span class="float" style="left:${(i*97+13)%95}%;animation-duration:${14+(i*7)%12}s;animation-delay:-${(i*5)%14}s">${e}</span>`).join('')}
 
@@ -357,7 +357,7 @@ function exams(id){const qs=pickQ(typeof EXAMQ!=='undefined'?EXAMQ:[],12);runQui
 const isAr=t=>/[؀-ۿ]/.test(t);
 const arNorm=t=>(t||'').replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
 const wNorm=t=>arNorm(String(t||'').toLowerCase()).replace(/[^a-z0-9ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
-const wStem=w=>{if(isAr(w)){for(const p of ['وبال','وال','بال','فال','كال','لل','ال','و','ف','ب','ل','ك'])if(w.startsWith(p)&&w.length-p.length>=3)return w.slice(p.length);return w}for(const x of ['ing','ed','es','s'])if(w.endsWith(x)&&w.length-x.length>=3)return w.slice(0,-x.length);return w};
+const wStem=w=>{if(isAr(w)){for(const p of ['وبال','وال','بال','فال','كال','لل','ال','و','ف','ب','ل','ك'])if(w.startsWith(p)&&w.length-p.length>=3)return w.slice(p.length);return w}for(const x of ['ing','ed','es','s'])if(w.endsWith(x)&&w.length-x.length>=3){w=w.slice(0,-x.length);break}return w.length>3&&w.endsWith('e')?w.slice(0,-1):w};
 function wrMatch(text,kws){const ws=wNorm(text).split(' ').filter(Boolean).map(wStem),full=' '+ws.join(' ')+' ';return kws.some(k=>{const kn=wNorm(k).split(' ').filter(Boolean).map(wStem);if(!kn.length)return false;if(kn.length>1)return full.includes(' '+kn.join(' '));return ws.some(w=>w.startsWith(kn[0]))})}
 function wrAssign(texts,groups){const n=texts.length,best={a:null};const C=texts.map(t=>groups.map((g,k)=>wrMatch(t,g)?k:-1).filter(k=>k>=0));const go=(r,used,a)=>{if(r===n){best.a=a.slice();return true}for(const k of C[r])if(!used.has(k)){used.add(k);a[r]=k;if(go(r+1,used,a))return true;used.delete(k)}return false};go(0,new Set(),[]);return best.a}
 const NUMW=['one idea','two ideas','three ideas','four ideas'],NUMA=['فِكْرَةً وَاحِدَةً','فِكْرَتَيْنِ','ثَلَاثَ أَفْكَارٍ','أَرْبَعَ أَفْكَارٍ'];

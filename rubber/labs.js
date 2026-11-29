@@ -1,0 +1,81 @@
+/* ---------- Chapter 7 activities (hand-driven) ---------- */
+const wait=ms=>new Promise(r=>later(r,ms));
+function askBtns(box,q,qar,opts,cb){let first=true;$(box).innerHTML=`<div class="card pop" style="box-shadow:none;border:3px solid #fcd34d;background:#fffbeb"><b style="font-size:24px">${q}</b>${AR(qar)}<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn sm w" id="${box}en">🔊 English</button><button class="btn sm w" id="${box}ar">🔊 عربي</button></div><div>${shuffle(opts.map((o,k)=>({o,k}))).map(x=>`<button class="btn opt" data-k="${x.k}">${x.o[0]}${x.o[1]?`<span class="ar" style="font-size:18px">${x.o[1]}</span>`:''}</button>`).join('')}</div></div>`;
+ speakNext(q.replace(/<[^>]+>/g,''));$(box+'en').onclick=()=>speak(q.replace(/<[^>]+>/g,''));$(box+'ar').onclick=()=>sayAr(qar);
+ document.querySelectorAll(`#${box} .opt`).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===0){b.classList.add('right');SFX.good();document.querySelectorAll(`#${box} .opt`).forEach(x=>x.disabled=true);cb(first)}else{first=false;b.classList.add('wrong','shake');b.disabled=true;SFX.bad();speak('Hmm, not that one. Try again!')}})}
+function factLine(box,en,ar){$(box).innerHTML=`<div class="say pop" style="margin-top:8px">${me('cheer')}<div class="bubble">✅ ${en}${AR(ar)}</div></div>`;speak(en)}
+function misBox(id,i,n,t,ar){$(id).innerHTML=`<b>Mission ${i+1} of ${n}:</b> ${t} ${AR(ar)}`;sayMission(i,t)}
+const drag2=(sv,onDown,onMove,onUp)=>{let on=false;sv.addEventListener('pointerdown',e=>{const p=svgPt(sv,e);if(onDown(p,e)){on=true;sv.setPointerCapture(e.pointerId);e.preventDefault()}});sv.addEventListener('pointermove',e=>{if(on)onMove(svgPt(sv,e))});const up=e=>{if(on){on=false;onUp(svgPt(sv,e))}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)};
+const starsBy=m=>m<=1?3:m<=3?2:1;
+const ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="10 6" pointer-events="none"><animate attributeName="r" values="${r};${r+8};${r}" dur="1s" repeatCount="indefinite"/></circle>`;
+
+/* ---------- Lesson 1 and 2 labs: launch a toy car with rubber bands ---------- */
+function rbLab(id,mode){const W=760,H=330,GY=270,SX=210,PXc=8,PX=2,CL=73;let miss=0,si=0,busy=false,carX=SX-CL,tape=SX,nb=mode==='stretch'?1:0,cond=0,dragBand=0,dragXY=[0,0],launched=false;
+ const rows=mode==='stretch'?[['stretched 5 cm','مَشْدُودٌ خَمْسَةَ سَنْتِيمِتْرَاتٍ'],['stretched 10 cm','مَشْدُودٌ عَشَرَةَ سَنْتِيمِتْرَاتٍ']]:[['1 rubber band (10 cm)','شَرِيطٌ وَاحِدٌ (عَشَرَةُ سَنْتِيمِتْرَاتٍ)'],['2 rubber bands (10 cm)','شَرِيطَانِ (عَشَرَةُ سَنْتِيمِتْرَاتٍ)']];
+ const res=[[],[]];const BASE=mode==='stretch'?[60,130]:[120,210];const target=()=>mode==='stretch'?(cond?10:5):10;
+ const S=[];const add=(k,en,ar)=>S.push({k,en,ar});
+ if(mode==='bands')add('band','Drag one rubber band from the box onto the post and the car\'s hook.','اسْحَبْ شَرِيطًا مَطَّاطِيًّا وَاحِدًا مِنَ الصُّنْدُوقِ إِلَى الْعَمُودِ وَخُطَّافِ السَّيَّارَةِ.');
+ const trials=c=>{const cm=mode==='stretch'?(c?10:5):10;for(let t=0;t<3;t++){add('pull',`Trial ${t+1}: pull the car back to the ${cm} cm mark, then let it go.`,`الْمُحَاوَلَةُ ${t+1}: اسْحَبِ السَّيَّارَةَ إِلَى الْخَلْفِ حَتَّى عَلَامَةِ ${cm} سَنْتِيمِتْرَاتٍ، ثُمَّ اتْرُكْهَا.`);add('tape','Drag the yellow tape end to the front of the car to measure the distance.','اسْحَبْ طَرَفَ الشَّرِيطِ الْأَصْفَرِ إِلَى مُقَدِّمَةِ السَّيَّارَةِ لِتَقِيسَ الْمَسَافَةَ.');if(!(c===1&&t===2))add('back','Drag the car back: put its front on the start line.','اسْحَبِ السَّيَّارَةَ إِلَى الْخَلْفِ: ضَعْ مُقَدِّمَتَهَا عَلَى خَطِّ الْبِدَايَةِ.')}};
+ trials(0);if(mode==='bands')add('band','Add a second rubber band: drag it onto the post and the hook.','أَضِفْ شَرِيطًا ثَانِيًا: اسْحَبْهُ إِلَى الْعَمُودِ وَالْخُطَّافِ.');trials(1);
+ const BOX=[620,70];
+ const scene=()=>{const cur=S[si]||{},front=carX+CL,st=Math.max(0,(SX-front)/PXc);let a=`${roomBG(W,H)}${startLine(SX,GY,80,'start')}`;
+  a+=`<rect x="${SX-4}" y="${GY-90}" width="12" height="90" rx="4" fill="#64748b"/><circle cx="${SX+2}" cy="${GY-84}" r="7" fill="#334155"/>`;
+  a+=`<g><rect x="${SX-15*PXc}" y="${GY-150}" width="${15*PXc}" height="18" fill="#fef9c3" stroke="#a16207"/>${Array.from({length:16},(_,i)=>`<line x1="${SX-i*PXc}" y1="${GY-150}" x2="${SX-i*PXc}" y2="${GY-150+(i%5?6:12)}" stroke="#713f12" stroke-width="1.5"/>${i%5?'':`<text x="${SX-i*PXc}" y="${GY-122}" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">${i}</text>`}`).join('')}<text x="${SX-15*PXc-8}" y="${GY-137}" text-anchor="end" font-size="12" font-weight="800" fill="#713f12">cm</text></g>${[5,10].map(c=>`<line x1="${SX-c*PXc}" y1="${GY-150}" x2="${SX-c*PXc}" y2="${GY-6}" stroke="${c===target()&&cur.k==='pull'?'#ef4444':'#94a3b8'}" stroke-width="${c===target()&&cur.k==='pull'?3:1.5}" stroke-dasharray="5 4"/>`).join('')}`;
+  a+=`<g>${Array.from({length:27},(_,i)=>`<line x1="${SX+i*20}" y1="${GY+6}" x2="${SX+i*20}" y2="${GY+(i%5?14:22)}" stroke="#713f12" stroke-width="2"/>${i%5?'':`<text x="${SX+i*20}" y="${GY+38}" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">${i*10}</text>`}`).join('')}<text x="${SX+520}" y="${GY+56}" text-anchor="middle" font-size="13" font-weight="800" fill="#713f12">cm</text></g>`;
+  a+=`<rect x="${SX}" y="${GY+2}" width="${tape-SX}" height="10" fill="#fde047" stroke="#a16207"/><g transform="translate(${tape},${GY+7})"><rect x="-10" y="-14" width="20" height="28" rx="5" fill="#facc15" stroke="#a16207" stroke-width="2"/></g>`;
+  a+=rcarG(carX,GY,.8);
+  if(nb&&!launched){const hx=Math.min(front,SX),hy=GY-24;a+=Array.from({length:nb},(_,i)=>`<path d="M${SX+2} ${GY-84+i*6} L${hx} ${hy+i*5} L${SX+2} ${GY-8-i*6}" stroke="${['#f59e0b','#ef4444'][i]}" stroke-width="4" fill="none"/>`).join('')}
+  if(nb&&launched)a+=Array.from({length:nb},(_,i)=>`<path d="M${SX+2} ${GY-84+i*6} Q${SX+12} ${GY-46} ${SX+2} ${GY-8-i*6}" stroke="${['#f59e0b','#ef4444'][i]}" stroke-width="4" fill="none"/>`).join('');
+  if(cur.k==='pull'&&!busy)a+=pill(SX-60,GY-172,`stretch: ${Math.round(st*10)/10} cm`,'#b45309','#fffbeb',15);
+  if(mode==='bands'){a+=`<rect x="${BOX[0]-70}" y="${BOX[1]-45}" width="160" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${pill(BOX[0]+10,BOX[1]+72,'rubber bands','#9a3412','#fff7ed',13)}`;const left=2-nb-(dragBand?1:0);for(let i=0;i<left;i++)a+=`<ellipse cx="${BOX[0]-20+i*50}" cy="${BOX[1]}" rx="22" ry="10" fill="none" stroke="${['#ef4444','#f59e0b'][i%2]}" stroke-width="5"/>`;if(dragBand)a+=`<ellipse cx="${dragXY[0]}" cy="${dragXY[1]}" rx="22" ry="10" fill="none" stroke="#ef4444" stroke-width="5"/>`}
+  if(miss>=2&&!busy){const m=cur.k;if(m==='tape')a+=ring(front,GY+7,26);if(m==='back')a+=ring(SX,GY-20,40);if(m==='pull')a+=ring(SX-target()*PXc,GY-20,30);if(m==='band'){a+=ring(BOX[0]-20,BOX[1],36);a+=ring(SX,GY-50,36)}}
+  return a};
+ const table=()=>`<table class="rtab"><tr><th></th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th></tr>${rows.map((r,i)=>`<tr><th>${r[0]}${AR(r[1])}</th>${[0,1,2].map(t=>`<td>${res[i][t]!=null?res[i][t]+' cm':''}</td>`).join('')}</tr>`).join('')}</table>`;
+ $('act').innerHTML=head(id)+`<div class="card" style="padding:14px"><div id="mis" class="mission"></div><div id="sv"><svg viewBox="0 0 ${W} ${H}" id="csv" style="display:block;border-radius:14px;touch-action:none">${DEFS}${WDEFS}<g id="lay"></g></svg></div><div id="tab">${table()}</div><div id="fb"></div></div>`;
+ const paint=()=>{$('lay').innerHTML=scene();$('tab').innerHTML=table()};
+ const mis=()=>{const s=S[si];misBox('mis',si,S.length,s.en,s.ar)};
+ const ok=()=>{SFX.good();si++;if(si>=S.length)return end();paint();later(mis,500)};
+ const bad=t=>{miss++;SFX.bad();speak(t);paint()};
+ const launch=()=>{busy=true;launched=true;const D=Math.round(BASE[cond]*(.93+Math.random()*.14)),x0=carX,x1=SX-CL+D*PX,T=1600+D*6,tk=actTok,s0=performance.now();play('whoosh',.3);
+  const fr=n=>{if(tk!==actTok)return;const k=Math.min(1,(n-s0)/T);carX=x0+(x1-x0)*(1-Math.pow(1-k,3));$('lay').innerHTML=scene();if(k<1)requestAnimationFrame(fr);else{busy=false;paint();ok()}};requestAnimationFrame(fr)};
+ const wire=()=>{const sv=$('csv');let what=null,off=0;
+  drag2(sv,p=>{if(busy)return false;const k=(S[si]||{}).k,front=carX+CL;
+    if(k==='tape'&&Math.abs(p.x-tape)<40&&Math.abs(p.y-(GY+7))<40){what='tape';return true}
+    if((k==='back'||k==='pull')&&p.x>carX-10&&p.x<carX+CL+10&&p.y>GY-70&&p.y<GY+10){what=k;off=p.x-carX;return true}
+    if(k==='band'&&Math.hypot(p.x-(BOX[0]-20),p.y-BOX[1])<60){what='band';dragBand=1;dragXY=[p.x,p.y];return true}
+    return false},
+   p=>{if(what==='tape')tape=Math.max(SX,Math.min(SX+520,p.x));else if(what==='back')carX=Math.max(SX-CL-15*PXc,Math.min(W-90,p.x-off));else if(what==='pull')carX=Math.max(SX-CL-15*PXc,Math.min(SX-CL,p.x-off));else if(what==='band')dragXY=[p.x,p.y];$('lay').innerHTML=scene()},
+   p=>{const k=(S[si]||{}).k,front=carX+CL;
+    if(what==='tape'){if(Math.abs(tape-front)<26){tape=front;res[cond].push(Math.round((front-SX)/PX));if(mode==='stretch'&&res[0].length===3)cond=1;ok();later(()=>{tape=SX;paint()},1600)}else bad(tape<front?'Pull the tape a little farther, to the front of the car.':'Too far! Stop at the front of the car.')}
+    else if(what==='back'){if(Math.abs(front-SX)<30){carX=SX-CL;launched=false;ok()}else bad('Put the front of the car right on the start line.')}
+    else if(what==='pull'){const st=(SX-front)/PXc;if(Math.abs(st-target())<=1.3){carX=SX-CL-target()*PXc;$('lay').innerHTML=scene();launch()}else{const t=st<.5?'Pull the car back to stretch the band.':st<target()?`Stretch it more: pull to the ${target()} cm mark.`:`Too far! Stop at the ${target()} cm mark.`;carX=SX-CL;bad(t)}}
+    else if(what==='band'){dragBand=0;if(Math.hypot(p.x-SX,p.y-(GY-50))<70){nb++;if(nb===2)cond=1;ok()}else bad('Drop the band on the post, next to the car.')}
+    what=null;paint()})};
+ const end=()=>{const q=mode==='stretch'?['Look at your table. When did the car travel a longer distance?','انْظُرْ إِلَى جَدْوَلِكَ. مَتَى قَطَعَتِ السَّيَّارَةُ مَسَافَةً أَطْوَلَ؟',[['When the band was stretched 10 cm: a bigger stretch gives a bigger force.','عِنْدَ الشَّدِّ عَشَرَةَ سَنْتِيمِتْرَاتٍ: الشَّدُّ الْأَكْبَرُ يُعْطِي قُوَّةً أَكْبَرَ.'],['When the band was stretched 5 cm: a smaller stretch gives a bigger force.','عِنْدَ الشَّدِّ خَمْسَةَ سَنْتِيمِتْرَاتٍ: الشَّدُّ الْأَصْغَرُ يُعْطِي قُوَّةً أَكْبَرَ.'],['The distances were always the same.','الْمَسَافَاتُ كَانَتْ دَائِمًا مُتَسَاوِيَةً.']]]
+   :['Look at your table. Why did the car travel farther with two bands?','انْظُرْ إِلَى جَدْوَلِكَ. لِمَاذَا قَطَعَتِ السَّيَّارَةُ مَسَافَةً أَبْعَدَ مَعَ شَرِيطَيْنِ؟',[['Because the forces of the two bands combine into a larger force.','لِأَنَّ قُوَّتَيِ الشَّرِيطَيْنِ تَجْتَمِعَانِ فِي قُوَّةٍ أَكْبَرَ.'],['Because two bands are stretched less.','لِأَنَّ الشَّرِيطَيْنِ مَشْدُودَانِ أَقَلَّ.'],['Because the car became heavier.','لِأَنَّ السَّيَّارَةَ أَصْبَحَتْ أَثْقَلَ.']]];
+  askBtns('fb',q[0],q[1],q[2],f=>{if(!f)miss++;const en=mode==='stretch'?'The farther the band is stretched, the faster and farther the car goes.':'More rubber bands with the same stretch give a larger force, so the car goes faster and farther.',ar=mode==='stretch'?'كُلَّمَا شُدَّ الشَّرِيطُ أَكْثَرَ، تَحَرَّكَتِ السَّيَّارَةُ أَسْرَعَ وَأَبْعَدَ.':'أَشْرِطَةٌ أَكْثَرُ بِنَفْسِ الشَّدِّ تُعْطِي قُوَّةً أَكْبَرَ، فَتَتَحَرَّكُ السَّيَّارَةُ أَسْرَعَ وَأَبْعَدَ.';later(()=>finish(id,starsBy(miss),en,ar),1400)})};
+ window.__rs=()=>({si,carX,tape,nb,res,miss,busy});wire();paint();mis();speak(mode==='stretch'?'Let\'s stretch the rubber band 5 cm and then 10 cm.':'Let\'s try one rubber band and then two rubber bands.')}
+function stretch(id){rbLab(id,'stretch')}
+function bands(id){rbLab(id,'bands')}
+
+/* ---------- Bonus: the ancient Egyptian bow ---------- */
+function bshow(id){const W=760,H=340,GY=300,BX=150,BY=170;let miss=0,busy=false,pull=0,step=0,arrow=null,hit=[];const T=[[430,'near target'],[680,'far target']];
+ const M=[['Pull the bowstring back a little, and hit the NEAR target.','اشْدُدِ الْوَتَرَ قَلِيلًا، وَأَصِبِ الْهَدَفَ الْقَرِيبَ.'],['Pull the bowstring back farther, and hit the FAR target.','اشْدُدِ الْوَتَرَ أَكْثَرَ، وَأَصِبِ الْهَدَفَ الْبَعِيدَ.']];
+ const scene=()=>{let a=`${skyRect(W,GY,.45,'bw')}${sunG(680,60,24,true)}<rect y="${GY}" width="${W}" height="${H-GY}" fill="url(#gSand)"/><path d="M500 ${GY} L560 ${GY-90} L620 ${GY}Z" fill="#e5c07b" stroke="#b08850"/>`;
+  a+=T.map((t,i)=>`<line x1="${t[0]}" y1="${GY}" x2="${t[0]}" y2="${BY+30}" stroke="#78350f" stroke-width="6"/>${targetG(t[0],BY,30)}${pill(t[0],GY+24,t[1],'#7f1d1d','#fff',13)}${hit[i]?`<line x1="${t[0]-60}" y1="${BY}" x2="${t[0]}" y2="${BY}" stroke="#78350f" stroke-width="5"/>`:''}`).join('');
+  a+=bowG(BX,BY,1,pull,!arrow);if(arrow)a+=`<g transform="translate(${arrow.x},${arrow.y}) rotate(${arrow.r})"><line x1="-120" y1="0" x2="0" y2="0" stroke="#78350f" stroke-width="5"/><path d="M0 -9 L20 0 L0 9Z" fill="#64748b"/></g>`;
+  a+=`<g transform="translate(40,60)"><rect width="26" height="200" rx="8" fill="#e2e8f0" stroke="#64748b"/><rect y="${200-pull/90*200}" width="26" height="${pull/90*200}" rx="8" fill="#f97316"/>${pill(13,222,'pull','#334155','#fff',13)}</g>`;
+  if(!busy&&!arrow&&miss>=2)a+=ring(BX-pull,BY,30);
+  return a};
+ $('act').innerHTML=head(id)+`<div class="card" style="padding:14px"><div id="mis" class="mission"></div><div id="sv"><svg viewBox="0 0 ${W} ${H}" id="bsv" style="display:block;border-radius:14px;touch-action:none">${DEFS}${WDEFS}<g id="lay"></g></svg></div><div id="fb"></div></div>`;
+ const paint=()=>{$('lay').innerHTML=scene()};
+ const shoot=()=>{busy=true;const v=4+pull*.06,tk=actTok;let x=BX-pull+130,y=BY,vx=v*Math.cos(.4),vy=-v*Math.sin(.4),last=performance.now();arrow={x,y,r:0};pull=0;play('whoosh',.4);
+  const fr=n=>{if(tk!==actTok)return;const dt=Math.min(40,n-last)/16.7;last=n;vy+=.1*dt;x+=vx*dt;y+=vy*dt;arrow={x,y,r:Math.atan2(vy,vx)*180/Math.PI};paint();
+   const tg=T[step];for(let i=0;i<2;i++)if(Math.abs(x-T[i][0])<14&&Math.abs(y-BY)<30){busy=false;arrow=null;if(i===step){hit[i]=1;paint();SFX.good();if(step===0){factLine('fb','A short pull stores less energy: the arrow flies a short distance.','الشَّدُّ الْقَصِيرُ يَخْزُنُ طَاقَةً أَقَلَّ: يَطِيرُ السَّهْمُ مَسَافَةً قَصِيرَةً.');step=1;later(()=>{paint();misBox('mis',1,2,M[1][0],M[1][1])},2600)}else{factLine('fb','A long pull stores more energy: the snap-back force launches the arrow farther!','الشَّدُّ الطَّوِيلُ يَخْزُنُ طَاقَةً أَكْبَرَ: قُوَّةُ الِارْتِدَادِ تُطْلِقُ السَّهْمَ أَبْعَدَ!');later(endQ,2800)}}else{miss++;SFX.bad();paint();speak(i<step?'Too short! Pull the string farther.':'Too far! Pull the string less.')}return}
+   if(y>GY-5||x>W+20){busy=false;arrow=null;miss++;SFX.bad();paint();speak(x<T[step][0]?'The arrow fell short. Pull the string farther.':'The arrow flew too far. Pull the string less.');return}
+   requestAnimationFrame(fr)};requestAnimationFrame(fr)};
+ const endQ=()=>askBtns('fb','When the bowstring is pulled farther, what happens to the stored energy?','عِنْدَمَا يُشَدُّ وَتَرُ الْقَوْسِ أَكْثَرَ، مَاذَا يَحْدُثُ لِلطَّاقَةِ الْمُخْتَزَنَةِ؟',[['It increases, and the arrow flies farther.','تَزْدَادُ، وَيَطِيرُ السَّهْمُ أَبْعَدَ.'],['It decreases, and the arrow flies farther.','تَقِلُّ، وَيَطِيرُ السَّهْمُ أَبْعَدَ.'],['It stays the same.','تَبْقَى كَمَا هِيَ.']],f=>{if(!f)miss++;later(()=>finish(id,starsBy(miss),'You used the snap-back force like the ancient Egyptians!','اسْتَخْدَمْتَ قُوَّةَ الِارْتِدَادِ مِثْلَ الْمِصْرِيِّينَ الْقُدَمَاءِ!'),1400)});
+ const sv=$('bsv');let on=false,x0=0;
+ drag2(sv,p=>{if(busy||arrow)return false;if(Math.abs(p.x-(BX-pull))<60&&Math.abs(p.y-BY)<80){on=true;x0=p.x+pull;return true}return false},p=>{pull=Math.max(0,Math.min(90,x0-p.x));paint()},()=>{if(pull<8){pull=0;paint();speak('Pull the string back, then let go.');return}shoot()});
+ window.__bw=()=>({step,pull,miss,busy,hit});paint();misBox('mis',0,2,M[0][0],M[0][1]);speak('The bow and arrow is an ancient Egyptian weapon. Let\'s try it!')}
+Object.assign(ACTS,{stretch,bands,bshow});
