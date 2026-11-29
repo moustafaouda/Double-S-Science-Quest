@@ -60,3 +60,6 @@ function art(k){
   ${panel(300,24,150,240,'#fff')}${panel(470,24,150,240,'#fff')}<text x="375" y="56" text-anchor="middle" font-size="19" font-weight="900" fill="#b91c1c">🕷️ spider</text><text x="545" y="56" text-anchor="middle" font-size="19" font-weight="900" fill="#15803d">🦋 insect</text>
   ${[['body parts','2','3'],['legs','8','6'],['antennae','0','2']].map(([t,a,b],i)=>`<text x="375" y="${104+i*62}" text-anchor="middle" font-size="34" font-weight="900" fill="#b91c1c">${a}</text><text x="545" y="${104+i*62}" text-anchor="middle" font-size="34" font-weight="900" fill="#15803d">${b}</text><text x="460" y="${124+i*62}" text-anchor="middle" font-size="15" font-weight="800" fill="#475569">${t}</text>`).join('')}<text x="140" y="280" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">❌ NOT an insect</text>`);
  }return ''}
+/* ---------- AI pictures for explanation cards ---------- */
+const AIIMG={'ai_eggs':'ai_eggs.webp','ai_examples':'ai_examples.webp','ai_hatch':'ai_hatch.webp','ai_nectar':'ai_nectar.webp','ai_topupa':'ai_topupa.webp'};
+{const _artP=art;art=function(k){return AIIMG[k]?`<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><image href="img/${AIIMG[k]}" x="0" y="0" width="640" height="360" preserveAspectRatio="xMidYMid slice"/></svg>`:_artP(k)}}
