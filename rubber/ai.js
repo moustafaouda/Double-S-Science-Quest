@@ -1,0 +1,5 @@
+// AI pictures for explanation cards (ElevenLabs, 1 version each). Loads after data.js.
+{const AIK={"uses": {"hl": [[[188, 125, 90]], [[481, 262, 90]]], "pin": [[262, 114]]}, "trials": {"hl": [[[62, 231, 60]], [[425, 255, 70], [525, 150, 60]], [[438, 275, 45]], [[350, 188, 90]]], "pin": [[450, 294]]}, "heavy": {"hl": [[[375, 178, 60], [562, 175, 60]], [[438, 200, 150]]], "pin": [[562, 144]]}, "bow": {"hl": [[[138, 175, 110]], [[119, 125, 60]], [[494, 128, 70]]], "pin": [[406, 106]]}};
+for(const g in LEARN)(Array.isArray(LEARN[g])?LEARN[g]:[LEARN[g]]).forEach(c=>{const a=c&&AIK[c.art];if(!a)return;const old=c.art;c.art='ai_'+old;c.b.forEach((b,j)=>{if(a.hl[j])b.hl=a.hl[j]});HOT['ai_'+old]=(HOT[old]||[]).map((p,i)=>a.pin[i]?[a.pin[i][0],a.pin[i][1],p[2],p[3]]:p)});}
+const AIIMG={'ai_uses':'ai_uses.webp','ai_trials':'ai_trials.webp','ai_heavy':'ai_heavy.webp','ai_bow':'ai_bow.webp'};
+{const _artP=art;art=function(k){return AIIMG[k]?`<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg"><image href="img/${AIIMG[k]}" x="0" y="0" width="640" height="360" preserveAspectRatio="xMidYMid slice"/></svg>`:_artP(k)}}

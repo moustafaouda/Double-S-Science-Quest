@@ -205,3 +205,5 @@ body.talking #act .clockbtn{filter:grayscale(.85);opacity:.5}
 .rtab th .ar{font-size:15px}
 .bg-rubber{background:linear-gradient(135deg,#c2410c,#fb923c 50%,#fed7aa)}
 .bg-soil{background:linear-gradient(135deg,#78350f,#b45309 50%,#fcd34d)}
+.revt{width:100%;border-collapse:collapse;font-size:17px;margin-top:6px}.revt td,.revt th{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}.revt th{background:#f5f3ff;color:#5b21b6}.revt tr.fixed td{color:#16a34a}
+.hintbox .bubble{background:#fffbeb;border:3px solid #fcd34d}

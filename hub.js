@@ -1,8 +1,8 @@
 /* ---------- Science Quest hub: worlds map ---------- */
 const WORLDS=[
- {id:8,url:'soil/',em:'🏺',ch:'Chapter 8',title:'Soil, Water, and Life',ar:'التُّرْبَةُ وَالْمَاءُ وَالْحَيَاةُ فِي مِصْرَ',color:'#92400e',ready:false},
- {id:7,url:'rubber/',em:'🪀',ch:'Chapter 7',title:'Rubber Band-Powered Cars',ar:'السَّيَّارَاتُ الَّتِي تَعْمَلُ بِالْأَشْرِطَةِ الْمَطَّاطِيَّةِ',color:'#ea580c',ready:false},
- {id:6,url:'wind/',em:'🌬️',ch:'Chapter 6',title:'Wind-Powered Cars',ar:'السَّيَّارَاتُ الَّتِي تَعْمَلُ بِالرِّيَاحِ',color:'#0891b2',ready:false},
+ {id:8,url:'soil/',em:'🏺',ch:'Chapter 8',title:'Soil, Water, and Life',ar:'التُّرْبَةُ وَالْمَاءُ وَالْحَيَاةُ فِي مِصْرَ',color:'#92400e',ready:true},
+ {id:7,url:'rubber/',em:'🪀',ch:'Chapter 7',title:'Rubber Band-Powered Cars',ar:'السَّيَّارَاتُ الَّتِي تَعْمَلُ بِالْأَشْرِطَةِ الْمَطَّاطِيَّةِ',color:'#ea580c',ready:true},
+ {id:6,url:'wind/',em:'🌬️',ch:'Chapter 6',title:'Wind-Powered Cars',ar:'السَّيَّارَاتُ الَّتِي تَعْمَلُ بِالرِّيَاحِ',color:'#0891b2',ready:true},
  {id:5,url:'sound/',em:'🔊',ch:'Chapter 5',title:'Properties of Sound',ar:'خَصَائِصُ الصَّوْتِ',color:'#8c5cff',ready:true},
  {id:4,url:'light/',em:'☀️',ch:'Chapter 4',title:'Properties of Light',ar:'خَصَائِصُ الضَّوْءِ',color:'#ff9f1c',ready:true},
  {id:3,url:'plants/',em:'🌱',ch:'Chapter 3',title:'How Plants Grow',ar:'كَيْفَ يَنْمُو النَّبَاتُ',color:'#22b46e',ready:true},

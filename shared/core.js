@@ -13,7 +13,7 @@ const calm=()=>false;
 const AR=t=>`<span class="ar">${t}</span>`;
 const PAGE=window.SQ_PAGE||'hub',HUB=window.SQ_HUB||'./';
 let WORLD=null,ORDER=[],ACT={},GAMES=[],ROUNDS=[];
-function initWorld(W){WORLD=W;ORDER=W.lessons.flatMap(l=>l.acts);ACT=Object.fromEntries([...ORDER,...W.free].map(a=>[a[0],a]));GAMES=W.games||[];ROUNDS=W.rounds||[];if(W.breaks)W.breaks.forEach(b=>BREAKS.push([...b,W.id]));breakBag=[];ACT.grand=['grand','grand',W.grandTitle||'The Grand Challenge','🏆']}
+function initWorld(W){WORLD=W;ORDER=W.lessons.flatMap(l=>l.acts);ACT=Object.fromEntries([...ORDER,...W.free].map(a=>[a[0],a]));GAMES=W.games||[];ROUNDS=W.rounds||[];if(W.breaks)W.breaks.forEach(b=>BREAKS.push([...b,W.id]));breakBag=[];ACT.grand=['grand','grand',W.grandTitle||'The Grand Challenge','🏆'];ACT.review=['review','review','Practice my mistakes','🔁']}
 const wprog=wid=>{const p=(P()&&P().prog)||{};const v=p[wid];return v&&typeof v==='object'?v:{}};
 const prog=id=>wprog(WORLD.id)[id]||0;
 function unlocked(id){if(ACT[id][1]==='flash'||P().unlockAll)return true;const i=ORDER.findIndex(a=>a[0]===id);if(i<=0||prog(id)>0)return true;let j=i-1;while(j>0&&ORDER[j][1]==='words')j--;return prog(ORDER[j][0])>0}
@@ -104,6 +104,15 @@ function devSave(){try{sessionStorage.setItem('sqDev',JSON.stringify(DEV))}catch
 function speakP(t,o={}){const p=speakP0(t,o);return DEV.on&&DEV.fast?Promise.resolve():p}
 function devSkip(){try{stopA()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 function devBar(){let b=document.getElementById('devbar');if(!DEV.on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='devbar';b.setAttribute('data-free','1');b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:10000;display:flex;gap:8px;align-items:center;background:#111827e6;color:#fde047;padding:8px 10px;border-radius:16px;font-weight:800;font-size:15px;box-shadow:0 6px 18px #0005';document.body.appendChild(b)}b.innerHTML=`<span>🛠️ Developer mode${DEV.fast?' ⚡':''}</span><button data-free onclick="devSkip()" style="font:inherit;font-size:18px;padding:6px 14px;border:0;border-radius:12px;background:#fde047;color:#111827;cursor:pointer">⏭ Skip</button>`}
+function parentReview(){if(!DEV.on){const c=prompt('Parent code:');if(c===null)return;if(String(c).trim()!==DEV_PIN){alert('Wrong code.');return}}closeSet();const p=P();if(!p)return;const o=document.createElement('div');o.className='overlay';o.id='rev';
+ const allQ=WORLD?[...Object.values(typeof QB!=='undefined'?QB:{}).flat(),...(typeof EXAMQ!=='undefined'?EXAMQ:[])]:[];const findQ=t=>allQ.find(q=>q.q===t);
+ let body='';if(!WORLD){const ws=(typeof WORLDS!=='undefined'?WORLDS:[]).filter(w=>w.ready);body=`<table class="revt"><tr><th>World</th><th>Stars</th><th>Questions to review</th></tr>${ws.map(w=>{const m=((p.miss||{})[w.id]||[]).filter(r=>!r.ok);return `<tr><td>${w.em} ${w.title}</td><td>⭐ ${worldStars(w.id)}</td><td>${m.length}</td></tr>`}).join('')}</table><p style="color:#667">Open a world, then Settings, then Parent review, to see its questions.</p>`}
+ else{const m=((p.miss||{})[WORLD.id]||[]).slice().sort((a,b)=>(a.ok-b.ok)||(b.n-a.n)),open=m.filter(r=>!r.ok&&findQ(r.q));
+  body=`<h3>Stars</h3><table class="revt">${ORDER.map(a=>`<tr><td>${a[3]} ${a[2]}</td><td>${prog(a[0])?'⭐'.repeat(prog(a[0])):'—'}</td></tr>`).join('')}</table>
+  <h3 style="margin-top:12px">Questions to review (${open.length})</h3>${m.length?`<table class="revt"><tr><th>Question</th><th>Right answer</th><th>Missed</th></tr>${m.map(r=>{const q=findQ(r.q);return `<tr class="${r.ok?'fixed':''}"><td>${q&&q.k?`<span class="qk" style="font-size:13px">${qKind(q)[0]}</span> `:''}${r.q}</td><td>${q?q.o[0]:''}</td><td>${r.n}×${r.ok?' ✅':''}</td></tr>`}).join('')}</table>`:'<p>No missed questions yet. 🎉</p>'}
+  ${open.length?`<div class="center" style="margin-top:10px"><button class="btn y" id="revgo">▶ Practice these together</button></div>`:''}`}
+ o.innerHTML=`<div class="card pop" style="max-width:900px"><h2>👪 Parent review: ${NM()}${WORLD?' · '+WORLD.title:''}</h2>${body}<p style="font-size:15px;color:#667">✅ = answered right the first time after being missed. The full log is in the parent sheet.</p><div class="center" style="margin-top:12px"><button class="btn g" onclick="$('rev').remove()">Done ✓</button></div></div>`;document.body.appendChild(o);
+ const g=$('revgo');if(g)g.onclick=()=>{o.remove();const qs=((p.miss||{})[WORLD.id]||[]).filter(r=>!r.ok).map(r=>findQ(r.q)).filter(Boolean).slice(0,12);go('act','review');runQuiz('review',qs,{done:s=>{$('act').innerHTML=head('review')+`<div class="card center pop"><div style="font-size:34px;font-weight:900;color:#7c3aed">✅ ${s} / ${qs.length}</div>${sayBuzzy(`Well done! Practice makes you stronger. ${AR('أَحْسَنْتَ! التَّدْرِيبُ يَجْعَلُكَ أَقْوَى.')}`)}<button class="btn g big" onclick="go('world')">Done ✓</button></div>`;speak('Well done! Practice makes you stronger.')}})}}
 function devToggle(){if(!DEV.on){const c=prompt('Parent code:');if(c===null)return;if(String(c).trim()!==DEV_PIN){alert('Wrong code.');return}DEV.on=1}else{DEV.on=0;DEV.fast=0}devSave();devBar();const o=$('set');if(o){o.remove();settings()}}
 function devFast(){DEV.fast=DEV.fast?0:1;devSave();devBar();const o=$('set');if(o){o.remove();settings()}}
 document.addEventListener('keydown',e=>{if(DEV.on&&e.key==='Escape')devSkip()});
@@ -257,6 +266,7 @@ function settings(){const p=P(),o=document.createElement('div');o.className='ove
  <p style="font-size:16px;margin:4px 0;color:#667">Calm: shorter rounds, more lives, no speed timer, a move break every 10 minutes. Challenge: longer rounds, a speed timer, a move break every 20 minutes.</p>
  ${row('Focus timer and move breaks','مُؤَقِّتُ التَّرْكِيزِ وَاسْتِرَاحَةُ الْحَرَكَةِ',!p.timerOff,"setP('timerOff',"+!p.timerOff+")")}
  ${row('Unlock all activities (parent)','فَتْحُ كُلِّ الْأَنْشِطَةِ',!!p.unlockAll,"setP('unlockAll',"+!p.unlockAll+")")}
+ <div class="toggle"><span>👪 Parent review: stars and missed questions${AR('مُرَاجَعَةُ وَلِيِّ الْأَمْرِ')}</span><button class="btn sm b" onclick="parentReview()">Open</button></div>
  ${row('🛠️ Developer mode (quick testing)','وَضْعُ الْمُطَوِّرِ',!!DEV.on,'devToggle()')}${DEV.on?row("⚡ Don't wait for the voice",'لَا تَنْتَظِرْ نِهَايَةَ الصَّوْتِ',!!DEV.fast,'devFast()'):''}
  <h3 style="margin-top:12px">🗣️ Voices (for all players on this laptop)</h3>
  <div class="toggle"><span>English voice</span>${vsel('en')}<button class="btn sm b" onclick="speak('Hello! I am your science helper. Let\\'s learn about sound.',{live:1})">▶ Test</button></div>
@@ -273,7 +283,7 @@ function askReset(){$('rs').innerHTML=`<div class="card" style="background:#fff3
 /* ---------- map / world ---------- */
 function worldScreen(){const nxt=ORDER.find(a=>unlocked(a[0])&&!prog(a[0]));const tile=a=>{const u=unlocked(a[0]),s=prog(a[0]);return `<button class="tile ${u?'':'lock'} ${nxt&&nxt[0]===a[0]?'next':''}" ${u?`onclick="go('act','${a[0]}')"`:''}><span class="e">${u?a[3]:'🔒'}</span><span>${a[2]}<span class="ar" style="font-size:14px;line-height:1.5">${ACTAR[a[0]]||''}</span></span><span class="st">${u?starStr(s):''}</span></button>`};
  return `<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h1>${WORLD.em} ${WORLD.title}</h1>${AR(WORLD.ar)}</div>${nxt?`<button class="btn big y" onclick="go('act','${nxt[0]}')">▶ Play next</button>`:'<h2>🏆 World complete!</h2>'}</div>${sayBuzzy(nxt?`${NM()}, your next mission is <b>${nxt[2]}</b>! ${AR('مُهِمَّتُكَ التَّالِيَةُ: '+(ACTAR[nxt[0]]||''))}`:`Amazing, ${NM()}! You finished the ${WORLD.title} world! 🏆 ${AR('رَائِعٌ! لَقَدْ أَنْهَيْتَ عَالَمَ '+WORLD.ar+'!')}`)}</div>
- ${arenaGate()}<div class="lessons">${WORLD.lessons.map(l=>`<div class="card"><h3>${l.t}</h3>${AR(l.ar)}${l.acts.map(tile).join('')}</div>`).join('')}<div class="card"><h3>Practice any time</h3>${AR('تَدَرَّبْ فِي أَيِّ وَقْتٍ')}${WORLD.free.map(tile).join('')}</div></div>`}
+ ${GAMES.length?arenaGate():''}<div class="lessons">${WORLD.lessons.map(l=>`<div class="card"><h3>${l.t}</h3>${AR(l.ar)}${l.acts.map(tile).join('')}</div>`).join('')}<div class="card"><h3>Practice any time</h3>${AR('تَدَرَّبْ فِي أَيِّ وَقْتٍ')}${WORLD.free.map(tile).join('')}</div></div>`}
 
 /* ---------- results ---------- */
 
@@ -305,13 +315,18 @@ function zoomOn(box,hl){if(!box||!hl)return Promise.resolve();const zs=zoomRects
   const c=document.createElement('div');c.className='zoomc';c.dataset.from=JSON.stringify(z.r);const cl=z.sv.cloneNode(true);cl.setAttribute('viewBox',z.vb.join(' '));cl.setAttribute('preserveAspectRatio','xMidYMid slice');cl.removeAttribute('style');cl.querySelectorAll('.spotg').forEach(g=>g.remove());try{cl.pauseAnimations()}catch(e){}
   c.appendChild(cl);Object.assign(c.style,{left:z.r.l+'px',top:z.r.t+'px',width:z.r.w+'px',height:z.r.h+'px',opacity:'.4'});box.appendChild(c);c.getBoundingClientRect();Object.assign(c.style,{left:to.l+'px',top:to.t+'px',width:to.w+'px',height:to.h+'px',opacity:'1'})});
  return new Promise(r=>setTimeout(r,620))}
+function sayZoom(box,b,tk){const hl=b.hl||[],cues=hl.filter(h=>typeof h[4]==='string');/* hl item [x,y,r,svgIndex,cueWord]: the spot shows when the voice reaches cueWord */if(!cues.length){const zp=zoomOn(box,hl);return speakP(b.t).then(()=>zp)}
+ const base=hl.filter(h=>typeof h[4]!=='string'),T=clean(b.t,'en').toLowerCase(),at=cues.map(h=>({h,f:Math.max(0,T.indexOf(String(h[4]).toLowerCase()))/Math.max(1,T.length)})).sort((x,y)=>x.f-y.f);
+ const t0=performance.now(),est=1500+T.length*75/(S.rateEn||1);let zp=zoomOn(box,base.length?base:[at[0].h]),k=base.length?0:1,fin=false;const sp=speakP(b.t).then(()=>{fin=true});
+ return new Promise(res=>{const step=async()=>{if(!tk())return res();if(fin||k>=at.length){await sp;await zp;return res()}const a=curA,fr=a&&isFinite(a.duration)&&a.duration>0?a.currentTime/a.duration:(performance.now()-t0)/est;
+  if(fr>=at[k].f-.04){const h=at[k].h;k++;await zp;if(!tk())return res();await zoomOff(box);if(!tk())return res();zp=zoomOn(box,[h])}setTimeout(step,80)};step()})}
 function lessonTitle(id){try{const L=WORLD.lessons.find(l=>l.acts.some(a=>a[0]===id));return L?L.t.replace(/^[^·]*·\s*/,''):''}catch(e){return ''}}
 const abox=k=>{const sv=art(k),m=sv.match(/viewBox="([^"]+)"/),vb=m?m[1].split(/[ ,]+/).map(Number):[0,0,640,360],h=typeof HOT!=='undefined'&&HOT[k];return `<div class="artbox" data-k="${k}">${sv}${h?h.map((p,i)=>`<button class="hot" data-i="${i}" style="left:${p[0]/vb[2]*100}%;top:${p[1]/vb[3]*100}%" aria-label="${esc(p[2])}"><span>✨</span></button>`).join(''):''}</div>`};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hot');if(!b)return;const box=b.closest('.artbox'),k=box.dataset.k,p=HOT[k][+b.dataset.i];box.querySelectorAll('.hotlbl').forEach(x=>x.remove());const l=document.createElement('div');l.className='hotlbl pop';l.style.left=b.style.left;l.style.top=b.style.top;l.innerHTML=p[2]+AR(p[3]||'');box.appendChild(l);b.classList.add('seen');SFX.click();speak(p[2]);const n=box.querySelectorAll('.hot').length,s=box.querySelectorAll('.hot.seen').length;const c=document.getElementById('hotc');if(c)c.textContent=`🔍 ${s} / ${n}`});
 function mmPop(c,j){const tk=++LTOK.p;document.querySelectorAll('.mmpop').forEach(x=>x.remove());const o=document.createElement('div');o.className='mmpop';o.innerHTML=`<div class="card pop" style="max-width:900px;width:92vw;margin:0 auto"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;color:#5b21b6">${c.h}</h3><button class="btn sm w" id="mmx">✖</button></div><div class="mmart">${abox(c.art)}</div><p class="lt" style="margin-top:10px">${c.b[j].t}</p>${AR(c.b[j].ar||'')}</div>`;document.body.appendChild(o);
  const close=()=>{LTOK.p++;hush();o.remove()};o.onclick=e=>{if(e.target===o)close()};o.querySelector('#mmx').onclick=close;
  const box=o.querySelector('.artbox');if(box){box.classList.add('still');box.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}})}
- setTimeout(async()=>{if(tk!==LTOK.p)return;const zp=zoomOn(box,c.b[j].hl);await speakP(c.b[j].t);await zp;if(tk!==LTOK.p)return;setTimeout(()=>{if(tk===LTOK.p)zoomOff(box)},700)},250)}
+ setTimeout(async()=>{if(tk!==LTOK.p)return;await sayZoom(box,c.b[j],()=>tk===LTOK.p);if(tk!==LTOK.p)return;setTimeout(()=>{if(tk===LTOK.p)zoomOff(box)},700)},250)}
 const MMSAY='This is the lesson map. Tap any idea to hear it.';
 function learn2(id){const cards=LEARN[id];const all=[...cards,{mm:1}];let i=0;
  const nav=()=>`<div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn w" ${i?'':'style="visibility:hidden"'} id="pv">⬅ Back</button><span style="font-weight:800;font-size:22px">${'🟣'.repeat(i+1)}${'⚪'.repeat(all.length-i-1)}</span><button class="btn g big" id="nx">${i<all.length-1?'Next ➜':'Done ✓'}</button></div>`;
@@ -326,7 +341,7 @@ function learn2(id){const cards=LEARN[id];const all=[...cards,{mm:1}];let i=0;
   const box=$('act').querySelector('.artbox');if(box){box.classList.add('still');box.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}})}
   const lis=[...document.querySelectorAll('.bul li')];let busy=false;
   const mark=j=>lis.forEach((l,k)=>l.classList.toggle('cur',k===j));
-  const play=async(from,to)=>{busy=true;for(let j=from;j<to;j++){if(tok!==LTOK.n)return;mark(j);lis[j].classList.add('seen');const zp=zoomOn(box,c.b[j].hl);await speakP(c.b[j].t);await zp;if(tok!==LTOK.n)return;await zoomOff(box);if(tok!==LTOK.n)return}mark(-1);busy=false};
+  const play=async(from,to)=>{busy=true;for(let j=from;j<to;j++){if(tok!==LTOK.n)return;mark(j);lis[j].classList.add('seen');await sayZoom(box,c.b[j],()=>tok===LTOK.n);if(tok!==LTOK.n)return;await zoomOff(box);if(tok!==LTOK.n)return}mark(-1);busy=false};
   lis.forEach((l,j)=>l.onclick=e=>{if(e.target.closest('.ar'))return;if(busy||!l.classList.contains('seen'))return;SFX.click();play(j,j+1)});
   $('sar').onclick=()=>{if(busy)return;play(0,c.b.length)};
   (async()=>{await speakP(c.h);if(tok!==LTOK.n)return;play(0,c.b.length)})()};draw()}
@@ -338,14 +353,20 @@ const QK={mcq:['Choose the correct answer:','اخْتَرِ الْإِجَابَ
 const qKind=q=>QK[q.k||'mcq']||QK.mcq;
 const pickQ=(arr,n)=>{if(!arr.some(q=>q.d))return shuffle(arr).slice(0,n);const by=[1,2,3].map(d=>shuffle(arr.filter(q=>(q.d||2)===d))),out=[];for(let L=0;out.length<n&&by.some(x=>x.length);L++){const x=by[L%3];if(x.length)out.push(x.pop())}return out.sort((p,q)=>(p.d||2)-(q.d||2))};
 const qWa=q=>q.wa||(typeof WA!=='undefined'&&WA[q.why])||'';
+/* Papermorph upgrade: one hint after the first wrong pick, then one more try (score counts only first tries) */
+const qHint=q=>q.h?[q.h,q.ha||'']:((typeof HINTS!=='undefined'&&(HINTS[q.q+'||'+q.o[0]]||HINTS[q.q]))||null);
+/* parent review: each player's missed questions are kept on this laptop */
+function missLog(q,ok){try{const p=P();if(!p||!WORLD)return;p.miss=p.miss||{};const a=p.miss[WORLD.id]=p.miss[WORLD.id]||[];let r=a.find(x=>x.q===q.q);if(ok){if(r){r.ok=(r.ok||0)+1;save()}return}if(!r){r={q:q.q,n:0,ok:0};a.push(r)}r.n++;r.ok=0;r.t=Date.now();while(a.length>80)a.shift();save()}catch(e){}}
 function runQuiz(id,qs,opt){let dn=0,i=0,score=0,retry=[],firstPass=true,lives=opt.lives,hp=qs.length;
  const draw=()=>{if(i>=qs.length){if(retry.length&&!opt.boss){qs=retry;retry=[];i=0;firstPass=false;$('act').innerHTML=head(id)+`<div class="card center pop">${sayBuzzy(`Let's try the tricky ones again, ${NM()}! 💪 ${AR('هَيَّا نُحَاوِلُ الْأَسْئِلَةَ الصَّعْبَةَ مَرَّةً أُخْرَى!')}`)}<button class="btn g big" id="gq">Go ➜</button></div>`;speak(`Let's try the tricky ones again, ${PN()}!`);$('gq').onclick=draw;return}return opt.done(score)}
   const q=qs[i],ord=shuffle(q.o.map((t,k)=>({t,k})));
   $('act').innerHTML=head(id)+(opt.boss?bossBar(hp,qs.length,lives):'')+`<div class="card pop"><div style="font-weight:700;color:#8c5cff">${firstPass?`Question ${i+1} of ${qs.length}`:'Try again'}</div>${q.k?`<div class="qk">${qKind(q)[0]} <span class="ar">${qKind(q)[1]}</span></div>`:''}${q.src?`<div class="srctag">📍 ${q.src}</div>`:''}<p style="font-size:29px;font-weight:700;margin:6px 0">${q.q}</p>${AR(q.ar)}<div class="row" style="justify-content:flex-start"><button class="btn sm w" id="qen">🔊 English</button><button class="btn sm w" id="qar">🔊 عربي</button></div>${opt.timer?'<div class="timebar"><div id="tb" style="width:100%"></div></div>':''}<div id="opts">${ord.map(o=>`<button class="btn opt" data-k="${o.k}">${o.t}</button>`).join('')}</div><div id="fb"></div></div>`;
   const tq=actTok,my=++dn,sayQ=()=>q.k?speakP(qKind(q)[0]).then(()=>{if(tq===actTok&&my===dn)speak(q.q)}):speakP(q.q);sayQ();$('qen').onclick=sayQ;$('qar').onclick=()=>sayAr(q.ar);
-  let done=false,tmr;const answer=(k,el)=>{if(done)return;done=true;clearInterval(tmr);const ok=k===0;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('right')});
-   if(ok){if(firstPass)score++;hp--;el&&el.classList.add('right');SFX.good();if(opt.boss){play('boom',.7);hitBoss()}const qi=i;speakP(`${shuffle(['Yes','Correct','Awesome','Brilliant','Well done'])[0]}, ${PN()}!`).then(()=>{if(i===qi&&$('fb'))speakP(q.why)})}
-   else{el&&el.classList.add('wrong','shake');SFX.bad();try{actMissed.push(clean(q.q,'en').slice(0,70))}catch(e){}if(firstPass&&!opt.boss)retry.push(q);if(opt.boss){lives--;bossAttack();play('boom',.4)}later(()=>speak(q.why),350)}
+  let done=false,tmr,tries=0;const answer=(k,el)=>{if(done)return;const ok=k===0,H=qHint(q);
+   if(!ok&&!opt.boss&&H&&!tries&&el&&!opt.timer){tries=1;el.classList.add('wrong','shake');el.disabled=true;SFX.bad();try{actMissed.push(clean(q.q,'en').slice(0,70))}catch(e){}missLog(q,false);if(firstPass)retry.push(q);$('fb').innerHTML=`<div class="say hintbox" style="margin-top:12px">${buzzy()}<div class="bubble pop">💡 ${H[0]}${AR(H[1])}</div></div>`;later(()=>speak(H[0]),350);return}
+   done=true;clearInterval(tmr);document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('right')});
+   if(ok){if(firstPass&&!tries){score++;missLog(q,true)}hp--;el&&el.classList.add('right');SFX.good();if(opt.boss){play('boom',.7);hitBoss()}const qi=i;speakP(`${shuffle(['Yes','Correct','Awesome','Brilliant','Well done'])[0]}, ${PN()}!`).then(()=>{if(i===qi&&$('fb'))speakP(q.why)})}
+   else{el&&el.classList.add('wrong','shake');SFX.bad();if(!tries){try{actMissed.push(clean(q.q,'en').slice(0,70))}catch(e){}missLog(q,false);if(firstPass&&!opt.boss)retry.push(q)}if(opt.boss){lives--;bossAttack();play('boom',.4)}later(()=>speak(q.why),350)}
    $('fb').innerHTML=`<div class="say" style="margin-top:12px">${ok?me('cheer'):buzzy()}<div class="bubble pop">${ok?'✅ ':'💡 '}${q.why}${AR(qWa(q))}</div></div><div class="center"><button class="btn g big" id="nq">Next ➜</button></div>`;
    $('nq').onclick=()=>{SFX.click();i++;if(opt.boss&&lives<=0)return opt.lose(score);draw()}};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
@@ -469,7 +490,7 @@ function grand(id){let sel=Math.min(gDone(),NG()-1);
     const d=gDone();if(d===NG()&&first){speak(`Incredible, ${PN()}! You won all ${NW()} games! You are the ${CH().champ}!`);sel=NG()-1}else{speak(`Amazing, ${PN()}! You got ${n} points. Your total is ${gTotal()} points!${first&&d<NG()?' The next game is open!':''}`);if(first&&d<NG())sel=d}draw()}}};
  draw();speak(gDone()===NG()?`Welcome back, ${CH().champ} ${PN()}!`:`Welcome to the ${CH().title.replace(/^The /,'the ')}, ${PN()}! Win all ${NW()} games to become the ${CH().champ}!`)}
 
-const ACTS={learn,quiz,journey,boss,flash,grand,words,exams,written};
+const ACTS={learn,quiz,journey,boss,flash,grand,words,exams,written,review:()=>{}};
 
 /* offline mode: after one visit with internet, the whole site and its voices work without internet */
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const me=document.currentScript&&document.currentScript.src;if(me){const sw=new URL('../sw.js',me).href,sc=new URL('../',me).href;window.addEventListener('load',()=>navigator.serviceWorker.register(sw,{scope:sc}).catch(()=>{}))}}}catch(e){}

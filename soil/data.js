@@ -51,7 +51,7 @@ l1:[
   {t:'The silt is smooth with small particles. The sand is rough with large particles.',ar:'الطَّمْيُ نَاعِمٌ وَحُبَيْبَاتُهُ صَغِيرَةٌ، وَالرَّمْلُ خَشِنٌ وَحُبَيْبَاتُهُ كَبِيرَةٌ.',k:'Smooth silt, rough sand',hl:[[320,215,250]]}]},
  {h:'The bottle experiment',har:'تَجْرِبَةُ الزُّجَاجَتَيْنِ',art:'bottles',b:[
   {t:'Fix gauze on each top part with a rubber band, and turn it over the bottom part.',ar:'ثَبِّتِ الشَّاشَ عَلَى كُلِّ جُزْءٍ عُلْوِيٍّ بِشَرِيطٍ مَطَّاطِيٍّ، وَاقْلِبْهُ فَوْقَ الْجُزْءِ السُّفْلِيِّ.',k:'Gauze and bottles',hl:[[170,130,60],[470,130,60]]},
-  {t:'Put sand in one and an equal amount of silt in the other. Pour equal amounts of water at the same time.',ar:'ضَعْ رَمْلًا فِي وَاحِدَةٍ، وَكَمِّيَّةً مُسَاوِيَةً مِنَ الطَّمْيِ فِي الْأُخْرَى، وَصُبَّ كَمِّيَّتَيْنِ مُتَسَاوِيَتَيْنِ مِنَ الْمَاءِ فِي الْوَقْتِ نَفْسِهِ.',k:'Equal amounts',hl:[[170,90,70],[470,90,70]]},
+  {t:'Put sand in one and an equal amount of silt in the other. Pour equal amounts of water at the same time.',ar:'ضَعْ رَمْلًا فِي وَاحِدَةٍ، وَكَمِّيَّةً مُسَاوِيَةً مِنَ الطَّمْيِ فِي الْأُخْرَى، وَصُبَّ كَمِّيَّتَيْنِ مُتَسَاوِيَتَيْنِ مِنَ الْمَاءِ فِي الْوَقْتِ نَفْسِهِ.',k:'Equal amounts',hl:[[170,90,70,0,'sand'],[470,90,70,0,'silt']]},
   {t:'Use a stopwatch to see which one starts dripping first.',ar:'اسْتَخْدِمْ سَاعَةَ الْإِيقَافِ لِتَرَى أَيُّهُمَا يَبْدَأُ فِي التَّقْطِيرِ أَوَّلًا.',k:'Stopwatch',hl:[[320,220,50]]}]},
  {h:'The result',har:'النَّتِيجَةُ',art:'result',b:[
   {t:'Water passes through the sand first and quickly.',ar:'يَمُرُّ الْمَاءُ خِلَالَ الرَّمْلِ أَوَّلًا وَبِسُرْعَةٍ.',k:'Sand: quickly',hl:[[170,180,90]]},
@@ -61,12 +61,17 @@ l2:[
  {h:'A very large force',har:'قُوَّةٌ كَبِيرَةٌ جِدًّا',art:'statue',b:[
   {t:'Moving a giant stone statue needs a very large force.',ar:'نَقْلُ تِمْثَالٍ حَجَرِيٍّ ضَخْمٍ يَحْتَاجُ إِلَى قُوَّةٍ كَبِيرَةٍ جِدًّا.',k:'Very large force',hl:[[470,150,110]]},
   {t:'Drawings on temple walls show the clever ideas of the ancient Egyptians.',ar:'تُظْهِرُ الرُّسُومَاتُ عَلَى جُدْرَانِ الْمَعَابِدِ الْأَفْكَارَ الذَّكِيَّةَ لِلْمِصْرِيِّينَ الْقُدَمَاءِ.',k:'Temple wall drawings',hl:[[320,30,170]]}]},
+ {h:'Why it was so hard',har:'لِمَاذَا كَانَ الْأَمْرُ صَعْبًا؟',art:'sledhard',b:[
+  {t:'The giant statue sat on a wooden sled, and people pulled the sled over the sand.',ar:'كَانَ التِّمْثَالُ الضَّخْمُ فَوْقَ زَلَّاجَةٍ خَشَبِيَّةٍ، وَكَانَ النَّاسُ يَسْحَبُونَ الزَّلَّاجَةَ فَوْقَ الرَّمْلِ.',k:'Statue on a sled',hl:[[430,225,95]]},
+  {t:'One person alone cannot move the statue, because one small force is not enough.',ar:'لَا يَسْتَطِيعُ شَخْصٌ وَاحِدٌ وَحْدَهُ أَنْ يُحَرِّكَ التِّمْثَالَ، لِأَنَّ قُوَّةً صَغِيرَةً وَاحِدَةً لَا تَكْفِي.',k:'One person: no move',hl:[[200,190,80]]},
+  {t:'Dry, rough sand makes the sled hard to pull.',ar:'الرَّمْلُ الْجَافُّ الْخَشِنُ يَجْعَلُ سَحْبَ الزَّلَّاجَةِ صَعْبًا.',k:'Dry rough sand',hl:[[320,262,170]]}]},
  {h:'Idea 1: combining forces',har:'الْفِكْرَةُ الْأُولَى: تَجْمِيعُ الْقُوَى',art:'combineF',b:[
   {t:'A large number of people pulled the ropes of the sled in the same direction.',ar:'سَحَبَ عَدَدٌ كَبِيرٌ مِنَ النَّاسِ حِبَالَ الزَّلَّاجَةِ فِي الِاتِّجَاهِ نَفْسِهِ.',k:'Many people, one direction',hl:[[320,262,180]]},
-  {t:'They combined their small forces into a large force that can move the statue.',ar:'لِيَجْمَعُوا قُوَاهُمُ الصَّغِيرَةَ فِي قُوَّةٍ كَبِيرَةٍ قَادِرَةٍ عَلَى تَحْرِيكِ التِّمْثَالِ.',k:'Small forces: large force',hl:[[200,110,180]]}]},
+  {t:'They combined their small forces into a large force that can move the statue.',ar:'لِيَجْمَعُوا قُوَاهُمُ الصَّغِيرَةَ فِي قُوَّةٍ كَبِيرَةٍ قَادِرَةٍ عَلَى تَحْرِيكِ التِّمْثَالِ.',k:'Small forces: large force',hl:[[75,40,95,0,'small forces'],[290,80,120,0,'large force']]}]},
  {h:'Idea 2: a slippery surface',har:'الْفِكْرَةُ الثَّانِيَةُ: سَطْحٌ زَلِقٌ',art:'slippery',b:[
   {t:'They sprinkled a suitable amount of water on the sand in front of the sled.',ar:'رَشُّوا كَمِّيَّةً مُنَاسِبَةً مِنَ الْمَاءِ عَلَى الرَّمْلِ أَمَامَ الزَّلَّاجَةِ.',k:'Water in front',hl:[[290,215,60]]},
-  {t:'This made the rough sand more slippery, so less force was needed to move the statue.',ar:'فَأَصْبَحَ الرَّمْلُ الْخَشِنُ أَكْثَرَ انْزِلَاقًا، وَقَلَّتِ الْقُوَّةُ اللَّازِمَةُ لِتَحْرِيكِ التِّمْثَالِ.',k:'Less force needed',hl:[[140,250,110]]}]}]};
+  {t:'This made the rough sand more slippery, so less force was needed to move the statue.',ar:'فَأَصْبَحَ الرَّمْلُ الْخَشِنُ أَكْثَرَ انْزِلَاقًا، وَقَلَّتِ الْقُوَّةُ اللَّازِمَةُ لِتَحْرِيكِ التِّمْثَالِ.',k:'Less force needed',hl:[[140,250,110]]},
+  {t:'Too little water leaves the sand rough, so they used a suitable amount of water.',ar:'الْمَاءُ الْقَلِيلُ جِدًّا يَتْرُكُ الرَّمْلَ خَشِنًا، لِذَلِكَ اسْتَخْدَمُوا كَمِّيَّةً مُنَاسِبَةً مِنَ الْمَاءِ.',k:'A suitable amount',hl:[[160,40,120]]}]}]};
 
 const HOT={
  rain:[[320,40,'Clouds bring rain to the ground.','تُسْقِطُ السُّحُبُ الْمَطَرَ عَلَى الْأَرْضِ.']],
@@ -78,6 +83,7 @@ const HOT={
  bottles:[[100,160,'Equal amounts make the test fair.','الْكَمِّيَّاتُ الْمُتَسَاوِيَةُ تَجْعَلُ التَّجْرِبَةَ عَادِلَةً.']],
  result:[[260,250,'More water collected under the sand.','تَجَمَّعَ مَاءٌ أَكْثَرُ تَحْتَ الرَّمْلِ.']],
  statue:[[560,60,'One person cannot move a giant stone statue.','لَا يَسْتَطِيعُ شَخْصٌ وَاحِدٌ تَحْرِيكَ تِمْثَالٍ حَجَرِيٍّ ضَخْمٍ.']],
+ sledhard:[[470,232,'The sled slides over the sand. It has no wheels.','تَنْزَلِقُ الزَّلَّاجَةُ فَوْقَ الرَّمْلِ، وَلَيْسَ لَهَا عَجَلَاتٌ.'],[120,262,'Dry sand is rough, so pulling the sled needs more force.','الرَّمْلُ الْجَافُّ خَشِنٌ، فَيَحْتَاجُ سَحْبُ الزَّلَّاجَةِ إِلَى قُوَّةٍ أَكْبَرَ.']],
  combineF:[[520,90,'If people pulled in different directions, the statue would not move.','لَوْ سَحَبَ النَّاسُ فِي اتِّجَاهَاتٍ مُخْتَلِفَةٍ، لَمَا تَحَرَّكَ التِّمْثَالُ.']],
  slippery:[[600,110,'Too little water leaves the sand rough.','الْمَاءُ الْقَلِيلُ جِدًّا يَتْرُكُ الرَّمْلَ خَشِنًا.']]};
 
